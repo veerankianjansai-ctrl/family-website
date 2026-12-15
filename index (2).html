@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>My Family</title>
+
+    <!-- Bootstrap 4 CSS (was missing in your code) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/css/bootstrap.min.css">
+
+    <style>
+        body { font-family: Georgia, "Times New Roman", serif; color: #2b2b2b; background: #faf8f5; }
+
+        .navbar { padding: 0.75rem 1.25rem; }
+        .navbar .nav-link { cursor: pointer; }
+        .navbar .nav-link.active { font-weight: bold; border-bottom: 2px solid #fff; }
+
+        .hero-section {
+            padding: 110px 0;
+            background: linear-gradient(rgba(0,0,0,.55), rgba(0,0,0,.55)), #3b4a5a;
+            color: #fff;
+        }
+        .hero-section h1 { font-size: 2.8rem; margin-bottom: 1rem; }
+
+        .section { padding: 60px 15px; }
+
+        .family-card-3 {
+            background: #fff;
+            border-radius: 10px;
+            box-shadow: 0 2px 10px rgba(0,0,0,.12);
+            padding: 20px;
+            height: 100%;
+            text-align: center;
+        }
+        .family-card-3 img {
+            width: 160px;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 50%;
+            margin-bottom: 15px;
+        }
+        .family-card-3 .head { font-size: 1.3rem; margin-bottom: 10px; }
+        .family-card-3 p { font-size: .95rem; text-align: left; }
+
+        .memory-section { padding: 70px 0; background: #e9e4da; }
+
+        /* Page switching */
+        .page { display: none; }
+        .page.active { display: block; }
+
+        footer { margin-top: 0; }
+    </style>
+</head>
+
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark">
+        <a class="navbar-brand" href="#" onclick="showPage('home'); return false;">My Family</a>
+
+        <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#menu"
+                aria-controls="menu" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="collapse navbar-collapse" id="menu">
+            <ul class="navbar-nav ml-auto">
+                <li class="nav-item">
+                    <a class="nav-link" data-page="home" onclick="showPage('home')">Home</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-page="about" onclick="showPage('about')">About</a>
+                </li>
+                <li class="nav-item mx-2">
+                    <a class="nav-link" data-page="members" onclick="showPage('members')">Members</a>
+                </li>
+                <li class="nav-item">
+                    <a class="nav-link" data-page="contact" onclick="showPage('contact')">Contact</a>
+                </li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Back button (visible on every page except Home) -->
+    <div class="container mt-3" id="backBar" style="display:none;">
+        <button type="button" class="btn btn-outline-dark btn-sm" onclick="showPage('home')">
+            &larr; Back to Home
+        </button>
+    </div>
+
+    <!-- ================= HOME PAGE ================= -->
+    <div class="page active" id="home">
+        <div class="hero-section text-center">
+            <div class="container">
+                <h1>Welcome to Our Family</h1>
+                <p>Family is where life begins and love never ends.</p>
+                <a href="#" class="btn btn-primary" onclick="showPage('members'); return false;">
+                    Meet Our Family
+                </a>
+            </div>
+        </div>
+
+        <div class="memory-section text-center">
+            <div class="container">
+                <h2>Our Beautiful Memories</h2>
+                <p>Every moment together becomes a beautiful memory.</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= ABOUT PAGE ================= -->
+    <div class="page" id="about">
+        <div class="container section">
+            <h2 class="text-center">About Our Family</h2>
+            <p class="text-center">
+                We are a happy family who believes in love,
+                care, happiness and togetherness.
+            </p>
+        </div>
+    </div>
+
+    <!-- ================= MEMBERS PAGE ================= -->
+    <div class="page" id="members">
+        <div class="container section">
+
+            <h2 class="text-center mb-4">Our Family Members</h2>
+
+            <div class="row">
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://cdnstatic.tencentcs.com/edgeone/pages/assets/1797330629208-IeKc.png" alt="Pentaya">
+                        <h3 class="head">Pentaya</h3>
+                        <p>
+                            He is an experienced Power Grid Manager dedicated
+                            to ensuring reliable energy distribution and grid
+                            stability. Alongside his core engineering and
+                            management career, he is an active stock market
+                            trader with a keen interest in market analysis,
+                            equities, and wealth creation.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://user75794.na.imgto.link/public/20261215/98c1867f01b2788f4ce2dc9f-whatsapp-image-2026-12-15-at-4-04-11-pm.avif" alt="Ramu">
+                        <h3 class="head">Ramu</h3>
+                        <p>
+                            He is a dedicated Headmaster committed to academic
+                            excellence and holistic student development.
+                            With strong leadership and years of experience
+                            in education, he fosters a disciplined and
+                            supportive learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://user75794.na.imgto.link/public/20261215/bb74160083d14f6f1a39e835-whatsapp-image-2026-12-15-at-4-14-24-pm.avif" alt="Adhi Narayana">
+                        <h3 class="head">Adhi Narayana</h3>
+                        <p>
+                            He is a dedicated Headmaster committed to academic
+                            excellence and holistic student development.
+                            With strong leadership and years of experience
+                            in education, he fosters a disciplined and
+                            supportive learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://user75794.na.imgto.link/public/20261215/6585a26fccb5df9710823006-whatsapp-image-2026-12-15-at-4-14-25-pm.avif" alt="Subbaramanayam">
+                        <h3 class="head">Subbaramanayam</h3>
+                        <p>
+                            He is a dedicated Headmaster committed to academic
+                            excellence and holistic student development.
+                            With strong leadership and years of experience
+                            in education, he fosters a disciplined and
+                            supportive learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://sanimgcdn.com/u/bed1e6f83eb478a1f2733002d880141d.jpg" alt="Srinu">
+                        <h3 class="head">Srinu</h3>
+                        <p>
+                            He is a dedicated Headmaster committed to academic
+                            excellence and holistic student development.
+                            With strong leadership and years of experience
+                            in education, he fosters a disciplined and
+                            supportive learning environment.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://user75794.na.imgto.link/public/20261215/eaf84f811cfc498729ce0918-whatsapp-image-2026-12-15-at-4-14-25-pm.avif" alt="Subba Lakshmi">
+                        <h3 class="head">Subba Lakshmi</h3>
+                        <p>
+                            Serving as a Headmaster, she leads her school
+                            with vision, patience, and a deep commitment
+                            to quality education. She works tirelessly to
+                            inspire teachers and empower students to reach
+                            their full potential.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://sanimgcdn.com/u/e289995a9f94c15dcc54e562a9b68a0a.jpg" alt="Suvbhagya Lakshmi">
+                        <h3 class="head">Suvbhagya Lakshmi</h3>
+                        <p>
+                            Serving as a Headmaster, she leads her school
+                            with vision, patience, and a deep commitment
+                            to quality education. She works tirelessly to
+                            inspire teachers and empower students to reach
+                            their full potential.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://user75794.na.imgto.link/public/20261215/5e188e77d1e3b014def59894-whatsapp-image-2026-12-15-at-4-21-46-pm.avif" alt="Raja Sekhar">
+                        <h3 class="head">Raja Sekhar</h3>
+                        <p>
+                            He is a dedicated conductor with the Andhra Pradesh
+                            State Road Transport Corporation (APSRTC), committed
+                            to ensuring safe and smooth journeys for daily
+                            passengers. Known for his punctuality, honesty,
+                            and courteous service.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://sanimgcdn.com/u/f81d31265caa06f30c8d023fe6351416.jpg" alt="Satyanarayana">
+                        <h3 class="head">Satyanarayana</h3>
+                        <p>
+                            Dedicated to serving the community, he works with
+                            APSRTC while also providing expert borewell point
+                            identification services. With deep knowledge of
+                            local groundwater patterns, he helps property owners
+                            locate reliable water sources.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-12 col-md-6 col-lg-4 mb-4">
+                    <div class="family-card-3">
+                        <img src="https://sanimgcdn.com/u/02720a9bef9f3e1940cbf41e71d2def3.jpg" alt="Krishna">
+                        <h3 class="head">Krishna</h3>
+                        <p>
+                            He specializes in real estate development and
+                            property management, alongside providing expert
+                            borewell drilling and groundwater consulting
+                            services. Whether you are looking to buy or sell
+                            land, he delivers end-to-end solutions.
+                        </p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- ================= CONTACT PAGE ================= -->
+    <div class="page" id="contact">
+        <div class="container section text-center">
+            <h2>Contact Our Family</h2>
+            <p>Email: <a href="mailto:myfamily@gmail.com">myfamily@gmail.com</a></p>
+            <p>Thank you for visiting our family website!</p>
+        </div>
+    </div>
+
+    <!-- Footer (shown on every page) -->
+    <footer class="bg-dark text-white text-center p-3">
+        <p class="mb-0">&copy; 2026 My Family Website | Made with Love</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript for Navbar -->
+    <script src="https://code.jquery.com/jquery-3.5.1.slim.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.2/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        // Show one page at a time (this function was missing in your code)
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(function (p) {
+                p.classList.remove('active');
+            });
+            document.getElementById(pageId).classList.add('active');
+
+            document.querySelectorAll('.navbar .nav-link').forEach(function (link) {
+                link.classList.toggle('active', link.dataset.page === pageId);
+            });
+
+            // Show the back button everywhere except Home
+            document.getElementById('backBar').style.display =
+                (pageId === 'home') ? 'none' : 'block';
+
+            // Close the mobile menu after clicking
+            $('#menu').collapse('hide');
+            window.scrollTo(0, 0);
+        }
+
+        // Highlight "Home" on first load
+        showPage('home');
+    </script>
+
+</body>
+</html>

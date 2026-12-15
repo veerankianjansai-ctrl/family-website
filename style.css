@@ -1,0 +1,106 @@
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    color: #2b2b2b;
+    background: #faf8f5;
+}
+
+/* Navbar */
+.navbar {
+    padding: 0.75rem 1.25rem;
+}
+
+/* Home */
+.hero-section {
+    padding: 110px 0;
+    background: linear-gradient(rgba(0, 0, 0, .55), rgba(0, 0, 0, .55)), #3b4a5a;
+    color: #fff;
+}
+
+.hero-section h1 {
+    font-size: 2.8rem;
+    margin-bottom: 1rem;
+}
+
+.memory-section {
+    padding: 70px 0;
+    background: #e9e4da;
+}
+
+/* General sections */
+.section {
+    padding: 60px 15px;
+}
+
+/* Family cards */
+.family-card-3 {
+    background: #fff;
+    border-radius: 10px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, .12);
+    padding: 20px;
+    height: 100%;
+    text-align: center;
+}
+
+.family-card-3 img {
+    width: 160px;
+    height: 160px;
+    object-fit: cover;
+    border-radius: 50%;
+    margin-bottom: 15px;
+}
+
+.family-card-3 .head {
+    font-size: 1.3rem;
+    margin-bottom: 10px;
+}
+
+.family-card-3 p {
+    font-size: .95rem;
+    text-align: left;
+}
+
+/* ===== Page switching with no JavaScript ===== */
+
+/* Every page is hidden by default */
+.page {
+    display: none;
+}
+
+/* The page whose #id is in the address bar is shown */
+.page:target {
+    display: block;
+}
+
+/* Home shows on first load, when no page is targeted */
+#home {
+    display: block;
+}
+
+/* Hide Home as soon as another page is targeted */
+body:has(#about:target) #home,
+body:has(#members:target) #home,
+body:has(#contact:target) #home {
+    display: none;
+}
+
+/* Back button: hidden on Home, shown on other pages */
+#backBar {
+    display: none;
+}
+
+body:has(#about:target) #backBar,
+body:has(#members:target) #backBar,
+body:has(#contact:target) #backBar {
+    display: block;
+}
+
+/* Highlight the active menu link */
+body:has(#about:target) .nav-link[href="#about"],
+body:has(#members:target) .nav-link[href="#members"],
+body:has(#contact:target) .nav-link[href="#contact"],
+body:not(:has(.page:target)) .nav-link[href="#home"],
+body:has(#home:target) .nav-link[href="#home"] {
+    color: #fff;
+    font-weight: bold;
+    border-bottom: 2px solid #fff;
+}
